@@ -359,8 +359,10 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
   let went=false,known=false; try{known=localStorage.getItem(KEY)==='1'}catch{}
   if(known)enter(); else lock(true);
   const back=()=>{if(!went||document.hidden||!$('gC').disabled)return;$('gC').disabled=false;$('g2').classList.remove('off');$('gS').textContent='Followed? You’re ready to go in'};
-  $('gF').onclick=()=>{went=true;setTimeout(back,8000)};
-  addEventListener('focus',back); document.addEventListener('visibilitychange',back);
+  $('gF').onclick=()=>{went=true;try{localStorage.setItem(KEY+'-went','1')}catch{}setTimeout(back,8000)};
+  addEventListener('focus',back); document.addEventListener('visibilitychange',back); addEventListener('pageshow',back);
+  // In-app browsers open X in this same tab, so coming back reloads the page.
+  try{went=localStorage.getItem(KEY+'-went')==='1'}catch{} back();
   $('gC').onclick=()=>{try{localStorage.setItem(KEY,'1')}catch{}enter();$('m').focus({preventScroll:true})};
 }
 
