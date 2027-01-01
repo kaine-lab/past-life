@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who were you before</title>
+<meta name="description" content="Someone famous died the year you were born. That was you. Find out who.">
+<link rel="canonical" href="https://kaine-lab.github.io/past-life/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kaine-lab.github.io/past-life/">
+<meta property="og:title" content="Who were you before">
+<meta property="og:description" content="Someone famous died the year you were born. That was you. Find out who.">
+<meta property="og:image" content="https://kaine-lab.github.io/past-life/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An engraved globe with the words: Someone famous died the year you were born. That was you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Kaine0x">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b5a60'/%3E%3Cpath d='M14 6h4v6h6v4h-6v10h-4V16H8v-4h6z' fill='%23ffe55c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Gloock&display=swap">
+<style>
+:root{--bg:#ffc9b0;--ink:#0a3a40;--soft:#3f5a5a;--teal:#0b5a60;--lemon:#ffe55c;--cream:#fff6e6;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:17px/1.5 Figtree,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+#top{position:relative;isolation:isolate;min-height:max(660px,100svh);overflow:hidden;display:flex;flex-direction:column}
+#sky{position:absolute;z-index:-1;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,#ffc9b0 36%,#ffc9b0e6 46%,#ffc9b000 62%)}
+#top.dead::before{opacity:1}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px var(--g);z-index:2;pointer-events:none}
+header>*{pointer-events:auto}
+header b,h1,h2,#year{font-family:Gloock,"Playfair Display",Georgia,serif;font-weight:400;line-height:1.04;margin:0}
+header b{font-size:22px}
+header a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--cream);color:var(--ink);font-weight:700;text-decoration:none}
+.view{position:relative;z-index:1;margin:auto 0;padding:12px var(--g) 36px;width:min(50%,670px);pointer-events:none}
+.view>*{pointer-events:auto}
+h1{font-size:clamp(40px,4.7vw,70px);text-wrap:balance}
+p{margin:14px 0;max-width:34em}
+form{max-width:450px;margin-top:22px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px;font-weight:700}
+.dates{display:grid;grid-template-columns:1.4fr .85fr 1fr;gap:8px}
+select{appearance:none;width:100%;height:58px;padding:0 20px;border:0;border-radius:99px;background:var(--cream);color:var(--ink);font:600 17px Figtree,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 2px #0a3a4026}
+select:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;text-align:center;min-height:56px;padding:10px 24px;border:0;border-radius:99px;background:var(--cream);color:var(--ink);font:700 17px/1.15 Figtree,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #e2a88c;transition:transform .12s,box-shadow .12s}
+.btn.main{background:var(--lemon);box-shadow:0 6px 0 #d9a91f;font-size:19px;min-height:62px}
+.btn.dark{background:var(--teal);color:#fff;box-shadow:0 5px 0 #06363b}
+.btn:hover{transform:translateY(-2px)}
+.btn.main:hover{box-shadow:0 8px 0 #d9a91f}.btn.dark:hover{box-shadow:0 7px 0 #06363b}
+.btn:active,.btn.main:active,.btn.dark:active{transform:translateY(5px);box-shadow:0 0 0 #0000}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn:disabled{opacity:.6;cursor:wait}
+form .btn{width:100%;margin-top:14px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+h2:focus{outline:0}
+#err{color:#9c1420;font-weight:600;min-height:1.5em;margin:14px 0 0}
+#trip{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#year{font-size:clamp(110px,23vw,320px);color:var(--cream);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 6px 0 #0a3a40,0 0 30px #0a3a4099}
+#era{font-size:20px;font-weight:700;margin:14px 20px 0;padding:8px 20px;border-radius:99px;background:var(--ink);color:#fff}
+#era:empty{visibility:hidden}
+#trip .btn{pointer-events:auto;position:absolute;bottom:30px}
+.pre{font-weight:700;margin:0 0 8px}
+#name{font-size:clamp(42px,5.2vw,80px);text-wrap:balance}
+.was{font-size:21px;font-weight:700;line-height:1.3;margin:12px 0 0}
+.how{font-size:19px;margin:8px 0 0;text-wrap:pretty}
+.row{display:flex;flex-wrap:wrap;gap:14px 10px;max-width:530px;margin-top:22px}
+.row .btn{flex:1 1 auto}
+.row .wide{flex-basis:100%}
+#trail{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none;max-width:530px}
+#trail button{min-height:44px;padding:4px 14px;border:0;border-radius:99px;background:#0a3a401a;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+#trail [aria-current]{background:var(--ink);color:#fff}
+.link{background:none;border:0;padding:0;margin-top:10px;min-height:44px;color:var(--ink);font:600 16px Figtree,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#pin{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+#pin i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--lemon);box-shadow:0 0 0 4px var(--ink)}
+#pin i+i{background:none;box-shadow:none;border:3px solid var(--ink);animation:ring 2.2s infinite ease-out}
+#pin b{position:absolute;transform:translate(-50%,22px);padding:6px 14px;border-radius:99px;background:var(--ink);color:#fff;white-space:nowrap;font-size:16px}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(5);opacity:0}}
+footer{background:var(--teal);color:#fff;padding:38px var(--g);display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+footer h2{font-size:26px}
+footer p{margin:8px 0 0}
+footer a{color:var(--lemon)}
+dialog{background:var(--cream);color:var(--ink);border:0;border-radius:24px;padding:20px;width:min(430px,calc(100vw - 32px))}
+dialog::backdrop{background:#0a3a40cc}
+dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:12px}
+@media(max-width:860px){
+#top::before{display:none}
+.view{width:auto;max-width:600px;margin:auto 0 0;padding:20px var(--g) 30px}
+#home{background:linear-gradient(#ffc9b000,#ffc9b0 15%)}
+#dead{background:linear-gradient(#ffc9b000,#ffc9b0 15%);padding-top:66px}
+#top.dead header{margin-bottom:165px}
+header b{padding:9px 16px;margin-left:-6px;border-radius:99px;background:var(--cream);font-size:19px}
+footer{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#pin i+i{animation:none;transform:scale(2)}.btn{transition:none}}
+.kept{max-width:530px;margin-top:16px;padding:16px 20px;border-radius:20px;background:var(--cream)}
+.kept h3{margin:0 0 4px;font:400 24px/1.15 Gloock,Georgia,serif}
+.kept p{margin:0;font-size:17px;text-wrap:pretty}
+#gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;overflow:auto;padding:20px;background:#0a2a30b8;backdrop-filter:blur(7px);color:#fff}
+#gate>div{width:min(470px,100%)}
+#gate h2{font-size:clamp(34px,8vw,46px);text-align:center;text-wrap:balance}
+#gate .lead{text-wrap:balance;margin:10px auto 22px;text-align:center}
+.step{padding:18px;border-radius:22px;background:#0d2024;box-shadow:inset 0 0 0 1.5px #ffffff2e;transition:opacity .3s}
+.step+.step{margin-top:12px}
+.step p{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:700;font-size:18px;line-height:1.25}
+.step i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lemon);color:var(--ink);font:800 15px Figtree,sans-serif}
+.step .btn{width:100%}
+.step.off{opacity:.5}
+.step.off .btn{cursor:not-allowed;opacity:1}
+.btn.x{background:#1673b8;color:#fff;box-shadow:0 5px 0 #0c4a7a}
+.btn.x svg{fill:currentColor;stroke:none}
+#gate :focus-visible{outline-color:var(--lemon)}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gT"><div>
+ <h2 id="gT">You have lived before</h2>
+ <p class="lead">Two quick steps and you find out who you were.</p>
+ <div class="step"><p><i>1</i>Follow @Kaine0x and it opens</p><a class="btn x" id="gF" href="https://x.com/Kaine0x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-7-6.1 7H1.400l7.900-9L1 2.300h7l4.800 6.400zm-1.200 17.500h1.900L7 4.200H5z"/></svg>Follow @Kaine0x</a></div>
+ <div class="step off" id="g2"><p><i>2</i><span id="gS">Come back here after you follow</span></p><button class="btn main" id="gC" disabled>Check subscription</button></div>
+</div></div>
+<div id="top">
+<canvas id="sky" role="img" aria-label="Engraved globe with ivory land and teal seas, slowly turning"></canvas>
+<div id="pin" hidden><i></i><i></i><b id="place"></b></div>
+<header><b>Who were you before</b><a href="https://x.com/Kaine0x" target="_blank" rel="noopener">@Kaine0x</a></header>
+
+<section class="view" id="home">
+ <h1>Someone famous died the year you were born. That was you.</h1>
+ <p>Enter your birthday. The world will rewind to the day and the city where your last life ended.</p>
+ <form id="ask" novalidate>
+  <fieldset><legend>You were born (this time) on</legend>
+  <div class="dates"><select id="m" aria-label="Month"><option value="">Month</option></select><select id="d" aria-label="Day"><option value="">Day</option></select><select id="y" aria-label="Year"><option value="">Year</option></select></div></fieldset>
+  <button class="btn main" id="go" disabled><span id="goT">Loading the map…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+  <p id="err" role="alert"></p>
+ </form>
+</section>
+
+<section id="trip" hidden><div id="year"></div><p id="era"></p><button class="btn" id="skip">Skip</button></section>
+
+<section class="view" id="dead" hidden>
+ <p class="pre" id="pre"></p>
+ <h2 id="name" tabindex="-1"></h2>
+ <p class="was" id="was"></p>
+ <p class="how" id="how"></p>
+ <p class="how" id="praise"></p>
+ <p class="how" id="works"></p>
+ <div class="kept" id="kept"><h3 id="still"></h3><p id="you"></p></div>
+ <div class="row"><button class="btn main wide" id="prev">And before that? See who<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+ <a class="btn dark wide" href="https://x.com/intent/follow?screen_name=Kaine0x" target="_blank" rel="noopener">Follow @Kaine0x on X</a>
+ <button class="btn" id="save">Save card</button><a class="btn" id="post" target="_blank" rel="noopener">Post on X</a></div>
+ <ol id="trail" aria-label="Your lives"></ol>
+ <button class="link" id="again">Try someone else's birthday</button>
+</section>
+</div>
+
+<footer>
+ <div><h2>Is this true?</h2><p>Reincarnation is the game part. The people are real and died in the year you see. Names, dates, places and works come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> and may contain errors. This site has no connection with these people or their families.</p></div>
+ <div><h2>Your birthday</h2><p>It stays in your browser and is never sent anywhere. The same date always gives the same lives. Maps: NASA Blue Marble and Earth at Night, via three-globe. Built with three.js.</p></div>
+</footer>
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT" style="font-size:28px;margin-bottom:12px">Your card</h2><img id="shot" alt="Card showing your previous life"><p style="font-size:16px">If the button doesn't download it, press and hold the image, or right-click it, to save.</p><div class="row"><a class="btn dark" id="dl" download="who-i-was-before.png">Download</a><button class="btn" id="shut">Close</button></div></dialog>
+
+<script src="three.min.js"></script>
+<script src="people.js"></script>
+<script src="praise.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, NOW=new Date().getFullYear();
+const MES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t, ease=t=>t*t*t*(t*(t*6-15)+10);
+
+/* ---------- Fate: the same date always gives the same lives ---------- */
+function dice(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const LIVES={};
+for(const l of PEOPLE.trim().split('\n')){const[n,ds,dod,dob,city,lat,lon,sc,...w]=l.split('|');(LIVES[+dod.slice(0,4)]??=[]).push({n,ds,dod,dob,city,lat:+lat,lon:+lon,sc:+sc,w,year:+dod.slice(0,4)})}
+const utc=s=>{const[y,m=1,d=1]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5}, pad=x=>String(x).padStart(2,'0');
+// From those who died in the birth year: first those before the birthday, weighted towards the best known.
+function before(iso,seen){
+  const all=(LIVES[+iso.slice(0,4)]||[]).filter(p=>!seen.includes(p.n)); if(!all.length)return null;
+  const early=iso.length>4?all.filter(p=>p.dod<=iso):[], pool=(early.length?early:all).sort((a,b)=>b.sc-a.sc).slice(0,6);
+  let h=2166136261; for(const c of iso+pool[0].n)h=Math.imul(h^c.charCodeAt(0),16777619);
+  const r=dice(h)(), w=pool.map((p,i)=>1/(i+2)), sum=w.reduce((a,b)=>a+b); let x=r*sum,i=0; while(i<pool.length-1&&(x-=w[i])>0)i++;
+  return pool[i];
+}
+const age=p=>{const a=p.dod.slice(0,4)-p.dob.slice(0,4);return p.dob.length>4?a-(p.dod.slice(5)<p.dob.slice(5)):a};
+const long=s=>{const[y,m,d]=s.split('-');return `${MES[m-1]} ${+d}, ${y}`};
+const ERAS=[[2007,'Smartphones go dark'],[1991,'The web disappears'],[1955,'TVs switch off'],[1903,'Planes stop flying'],[1882,'Electric light goes out'],[1830,'Trains stop running'],[1770,'Steam engines go cold']];
+
+/* ---------- What you kept: true traits of that person, told to the reader ---------- */
+const KEPT={
+c:['curious','You still can’t leave a good question alone.','You still open one tab to check something and surface two hours later.','You still need to know how things really work.'],
+r:['rebellious','You still hear “that’s how it’s done” and want to do the opposite.','You still hate being told who to be.','You still get your best ideas right after someone says no.'],
+s:['soulful','You still feel things more strongly than you let people see.','You still pick up on a mood before anyone says a word.','A song can still ruin your whole day, in a good way.'],
+p:['precise','You still notice the one detail everybody else missed.','You still redo things that were already good, because you can see better.','You still have taste that people quietly copy.'],
+w:['funny','You still think of the perfect line, and you usually say it.','You still make people laugh when they need it most.','You still see the joke before the rest of the room.'],
+b:['brave','You still do the scary thing, even when your hands shake.','You still speak up when everyone else looks at the floor.','You are still stronger than people guess when they first meet you.'],
+k:['unstoppable','You still keep going long after others would have quit.','You still turn “you can’t” into a plan.','You still finish things your own way, however long it takes.'],
+q:['observant','You still say little and notice everything.','You still read people better than they would like.','You still need time alone, and that is where your best ideas come from.'],
+h:['big-hearted','People still come to you when things fall apart.','You still care more than you admit.','You still remember the small things people tell you.'],
+i:['imaginative','You still live half in the real world and half in a better one.','You still see stories where others see an ordinary day.','Your mind still goes places nobody else would think of.'],
+m:['magnetic','People still turn around when you walk in, even if you don’t notice.','You still have something that people can’t quite explain and can’t forget.','You still change the energy of a room.'],
+d:['sharp','You still see the pattern before others see the problem.','You still win arguments in your head, and most of them in real life.','You still think three steps ahead.'],
+v:['ahead of your time','You still have ideas people only understand a year later.','You still see what something could become, not only what it is.','You still get bored the moment everyone else catches up.']};
+const SAID={}; for(const l of PRAISE.split('\n')){const[n,c,s]=l.split('|');SAID[n]={c,s}}
+const GUESS=[[/compos|music|sing|pian|violin/i,'sp'],[/poet/i,'sq'],[/writ|novel|playwright|author|dramat/i,'iq'],[/paint|sculpt|artist|architect|engrav/i,'ip'],[/math|physic|chemi|astronom|philosoph|logic/i,'dc'],[/explor|navigat|soldier|general|revolution/i,'bk'],[/invent|engineer/i,'vk'],[/act|dancer|theat/i,'ms'],[/physician|doctor|nurse|biolog|botan|natural/i,'hc']];
+const soul=p=>{const q=SAID[p.n]||{c:(GUESS.find(g=>g[0].test(p.ds))||[0,'kq'])[1],s:''},[a,b]=q.c; let h=0;for(const c of (birth||'')+p.n)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  return{s:q.s,still:`Still ${KEPT[a][0]}. Still ${KEPT[b][0]}.`,you:KEPT[a][1+h%3]+' '+KEPT[b][1+(h>>>9)%3]}};
+
+/* ---------- Engraved Earth ---------- */
+const cv=$('sky'), gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+const scene=new THREE.Scene(), FOV=32, K=1/Math.tan(FOV*Math.PI/360), cam=new THREE.PerspectiveCamera(FOV,1,.01,60);
+const U={map:{value:null},past:{value:0},zoom:{value:0},on:{value:0}};
+const mat=new THREE.ShaderMaterial({uniforms:U,extensions:{derivatives:true},
+vertexShader:`varying vec2 u;varying vec3 n,v;void main(){u=uv;n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
+fragmentShader:`uniform sampler2D map;uniform float past,zoom,on;varying vec2 u;varying vec3 n,v;
+float cut(float x,float w){float f=fract(x),a=fwidth(x),d=abs(f-.5)*2.;return 1.-smoothstep(w-a*1.6,w+a*1.6,d);}
+void main(){
+  vec3 t=texture2D(map,u).rgb;float h1=texture2D(map,u+vec2(.0009,-.0009)).g,land=smoothstep(.3,.7,t.r);
+  float sun=dot(n,normalize(vec3(-.55,.6,.62))),lit=clamp(sun*.95+.16,0.,1.),rel=clamp((h1-t.g)*-7.,-.5,.6);
+  float w=clamp(.26+lit*.62+rel,.06,.97),lat=u.y+t.g*.0035;
+  float lines=mix(cut(lat*190.,w),cut(lat*520.,w),smoothstep(.25,.75,zoom));
+  float sea=mix(cut(u.y*95.,.05+lit*.1),cut(u.y*260.,.05+lit*.1),smoothstep(.25,.75,zoom));
+  float coast=smoothstep(.02,.35,t.r)*(1.-smoothstep(.45,.85,t.r));
+  vec3 ivory=vec3(1.,.955,.86),ink=past<.5?mix(vec3(.05,.36,.38),vec3(.22,.17,.42),past*2.):mix(vec3(.22,.17,.42),vec3(.56,.13,.17),past*2.-1.);
+  float sh=.66+lit*.44;
+  vec3 water=(past<.5?mix(vec3(.035,.40,.42),vec3(.36,.32,.66),past*2.):mix(vec3(.36,.32,.66),vec3(.95,.36,.30),past*2.-1.))*(.5+lit*.62);
+  water=mix(water,mix(vec3(.45,.82,.78),vec3(1.,.72,.58),past),sea*lit*.75);
+  vec3 ground=mix(ink,ivory*sh,lines);
+  vec3 c=mix(water,ground,land);c=mix(c,ivory*(.75+lit*.3),coast*.8);
+  float l=smoothstep(.12,.7,t.b);c=mix(c,vec3(1.,.80,.1),l*(1.-past));
+  float rim=pow(1.-max(dot(n,v),0.),3.);c=mix(c,vec3(1.,.93,.80),rim*.75);
+  gl_FragColor=vec4(mix(vec3(1.,.90,.80),c,on),1.);}`});
+const tip=new THREE.Group(), ball=new THREE.Mesh(new THREE.SphereGeometry(1,160,100),mat); tip.add(ball); scene.add(tip);
+const halo=new THREE.Mesh(new THREE.PlaneGeometry(4,4),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:U,
+  vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float past;varying vec2 p;void main(){float r=length(p);float a=smoothstep(1.55,.98,r);gl_FragColor=vec4(1.,.96,.86,a*a*.95);}`}));
+halo.position.z=-.02; scene.add(halo);
+{ const g=new THREE.BufferGeometry(),r=dice(9),a=[];
+  for(let i=0;i<700;i++)a.push((r()-.5)*30,(r()-.5)*22,-8-r()*8);
+  g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xfff6e6,size:.07,transparent:true,opacity:.9}))); }
+
+/* ---------- Camera and views ---------- */
+let W=1,H=1,mode='home',life=null,trip=null,drag=null,last=0,ready=false,birth=null,chain=[],idx=0;
+const P={lon:10,lat:20,r:1,ox:0,oy:0,past:0,zoom:0}, T={...P};
+const wide=()=>W>860, old=y=>clamp((1985-y)/110);
+function aim(now){
+  const big=mode==='dead', w=wide();
+  T.r=w?(big?H*1.05:Math.min(W*.27,H*.43)):(big?H*.52:Math.min(W*.45,H*.235));
+  T.ox=w?(big?.25:.235):0; T.oy=w?0:(big?-.3:mode==='trip'?-.02:-.27);
+  if(mode==='trip'&&w)T.ox=0;
+  T.past=mode==='dead'?old(life.year):0; T.zoom=big?1:0;
+  if(life&&mode!=='home'){T.lat=life.lat;T.lon=life.lon}
+  if(now)Object.assign(P,T);
+}
+function pose(w,h,p){
+  cam.aspect=w/h; const k=h/2*K/p.r; cam.position.z=Math.sqrt(1+k*k);
+  cam.setViewOffset(w,h,-p.ox*w,-p.oy*h,w,h);
+  tip.rotation.x=p.lat*Math.PI/180; ball.rotation.y=-(p.lon+90)*Math.PI/180;
+  U.past.value=p.past; U.zoom.value=p.zoom; cam.updateMatrixWorld();
+}
+function size(){W=$('top').clientWidth;H=$('top').clientHeight;gl.setPixelRatio(Math.min(2,devicePixelRatio||1));gl.setSize(W,H,false);aim(mode!=='trip');draw()}
+function draw(){
+  pose(W,H,P); gl.render(scene,cam);
+  const show=mode==='dead'&&P.zoom>.9; $('pin').hidden=!show;
+  if(show){const a=life.lat*Math.PI/180,b=(life.lon+180)*Math.PI/180,q=new THREE.Vector3(-Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b));
+    tip.updateMatrixWorld(true);ball.localToWorld(q).project(cam);$('pin').style.transform=`translate(${(q.x+1)/2*W}px,${(1-q.y)/2*H}px)`}
+}
+function tick(ms){
+  requestAnimationFrame(tick);
+  const dt=Math.min(.05,(ms-last)/1000); last=ms; if(document.hidden)return;
+  if(ready)U.on.value=Math.min(1,U.on.value+dt*1.2);
+  if(mode==='trip'){
+    trip.t+=dt/trip.len; const t=clamp(trip.t), e=ease(t), fall=ease(clamp((t-.72)/.28));
+    const y=Math.round(mix(trip.y0,life.year,ease(clamp(t/.86))));
+    $('year').textContent=y; $('year').style.opacity=$('era').style.opacity=1-clamp((t-.9)/.1);
+    const era=ERAS.filter(x=>x[0]>=y&&x[0]<trip.y0).pop(); $('era').textContent=era?era[1]:'';
+    P.lon=mix(trip.from.lon,trip.to,e); P.lat=mix(trip.from.lat,life.lat,ease(clamp((t-.3)/.6)));
+    P.past=old(y); mode='dead';aim();mode='trip'; const end={...T}; aim();
+    const s=clamp(t*6); for(const k of['ox','oy'])P[k]=mix(mix(trip.from[k],T[k],ease(s)),end[k],fall);
+    P.r=Math.exp(mix(mix(Math.log(trip.from.r),Math.log(T.r),ease(s)),Math.log(end.r),fall)); P.zoom=fall;
+    if(t>=1)land();
+  }else{
+    const f=still?1:1-Math.exp(-dt*3.2);
+    for(const k of['r','ox','oy','past','zoom'])P[k]=mix(P[k],T[k],f);
+    if(mode!=='dead'&&!drag&&!still)P.lon+=dt*5;
+    if(mode==='dead'&&!drag){P.lon=mix(P.lon,T.lon,f);P.lat=mix(P.lat,T.lat,f)}
+    if(mode==='home'&&!drag)P.lat=mix(P.lat,20,f*.3);
+  }
+  draw();
+}
+function view(m,focus){
+  mode=m; for(const id of['home','trip','dead'])$(id).hidden=id!==m;
+  $('top').className=m; aim(still); if(focus)$(focus).focus({preventScroll:true}); scrollTo({top:0});
+}
+function land(){P.lon=T.lon=life.lon;view('dead','name')}
+function launch(y0){
+  fill(); while(P.lon>180)P.lon-=360; while(P.lon<-180)P.lon+=360;
+  trip={t:0,y0,len:y0===NOW?6.2:4.6,from:{...P},to:life.lon+360*(y0===NOW?2:1)};
+  if(still)return land(); view('trip');
+}
+const site=()=>/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0/.test(location.hostname)?'\n\n'+location.origin+location.pathname:'';
+function fill(){
+  const L=life,t=(id,s)=>$(id).textContent=s, next=idx?chain[idx-1]:null, born=next?next.dob:birth, full=born.length>4, gap=full?Math.round(utc(born)-utc(L.dod)):-1;
+  t('pre',idx?`Before ${next.n}, you were`:'In your last life, you were'); t('name',L.n); t('place',L.city);
+  t('was',`${L.ds} (${L.dob.slice(0,4)}\u2060–\u2060${L.year})`);
+  const who=next?`${next.n} was born`:'You were born';
+  t('how',`Died in ${L.city} on ${long(L.dod)}, aged ${age(L)}. ${gap<0?who+' that same year':gap?`${who} ${gap===1?'the next day':gap+' days later'}`:who+' that same day'}.`);
+  t('works',L.w.length?`Known for ${L.w.join(' and ')}.`:''); $('works').hidden=!L.w.length;
+  const me=soul(L); t('praise',me.s); $('praise').hidden=!me.s; t('still',me.still); t('you',me.you);
+  $('prev').hidden=!(chain[idx+1]||before(L.dob,chain.map(c=>c.n)));
+  $('trail').hidden=chain.length<2;
+  $('trail').replaceChildren(...chain.map((c,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=`${c.n}, ${c.year}`;if(i===idx)b.setAttribute('aria-current','true');b.onclick=()=>{idx=i;life=chain[i];fill();P.lon=((P.lon-life.lon+540)%360+360)%360-180+life.lon;view('dead','name')};li.append(b);return li}));
+  const says=idx?`In another life I was ${L.n}. Then ${next.n}. Now I'm me.`:`In my last life I was ${L.n}, who died the year I was born.\n\n${soul(L).still}`;
+  $('post').href='https://x.com/intent/post?text='+encodeURIComponent(says+'\n\nWho were you? @Kaine0x'+site());
+}
+
+/* ---------- Form ---------- */
+for(let i=1;i<32;i++)$('d').add(new Option(i,i));
+MES.forEach((x,i)=>$('m').add(new Option(x,i+1)));
+for(let i=2013;i>=1930;i--)$('y').add(new Option(i,i));
+$('ask').onsubmit=e=>{
+  e.preventDefault(); const[d,m,y]=['d','m','y'].map(k=>+$(k).value), t=new Date(y,m-1,d);
+  const bad=!d||!m||!y?'Pick a month, a day and a year.':t.getMonth()!==m-1?'That day doesn’t exist. Not in this life, not in the last one.':'';
+  $('err').textContent=bad; if(bad)return; birth=`${y}-${pad(m)}-${pad(d)}`; chain=[life=before(birth,[])]; idx=0; launch(NOW);
+};
+$('skip').onclick=land;
+$('prev').onclick=()=>{const y0=life.year; if(!chain[idx+1])chain.push(before(life.dob,chain.map(c=>c.n))); life=chain[++idx]; launch(y0)};
+$('again').onclick=()=>{life=null;chain=[];for(const k of['d','m','y'])$(k).value='';view('home');$('m').focus({preventScroll:true})};
+cv.onpointerdown=e=>{if(mode==='trip')return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const k=57/P.r;P.lon-=(e.clientX-drag.x)*k;P.lat=clamp(P.lat+(e.clientY-drag.y)*k,-80,80);drag={x:e.clientX,y:e.clientY}};
+cv.onlostpointercapture=()=>drag=null;
+
+/* ---------- Card ---------- */
+$('save').onclick=async()=>{
+  await document.fonts.ready; const L=life,X=1080,Y=1350,k=document.createElement('canvas'),c=k.getContext('2d'); k.width=X;k.height=Y;
+  c.fillStyle='#ffc9b0';c.fillRect(0,0,X,Y);
+  gl.setPixelRatio(1);gl.setSize(X,Y,false);pose(X,Y,{lon:L.lon,lat:L.lat,r:430,ox:0,oy:-.13,past:old(L.year),zoom:.3});gl.render(scene,cam);c.drawImage(cv,0,0,X,Y);size();
+  const g=c.createLinearGradient(0,640,0,850);g.addColorStop(0,'#ffc9b000');g.addColorStop(1,'#ffc9b0');c.fillStyle=g;c.fillRect(0,640,X,Y);
+  const px=X/2,py=Y/2-.13*Y,G='Gloock,Georgia,serif',A='Figtree,Arial,sans-serif',I='#0a3a40';
+  const disc=(r,f)=>{c.beginPath();c.arc(px,py,r,0,7);c.fillStyle=f;c.fill()};disc(24,I);disc(16,'#ffe55c');
+  const t=(s,x,y,f,col=I,al='left')=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
+  const wrap=(s,f,w)=>{c.font=f;const o=[''];for(const q of s.split(' ')){const n=o[o.length-1]?o[o.length-1]+' '+q:q;if(c.measureText(n).width>w)o.push(q);else o[o.length-1]=n}return o};
+  c.font='700 32px '+A;const pw=c.measureText(L.city).width+48;c.fillStyle=I;c.beginPath();c.roundRect(px-pw/2,py+40,pw,58,29);c.fill();t(L.city,px,py+80,'700 32px '+A,'#fff','center');
+  t('Who were you before',60,92,'44px '+G);t('@Kaine0x',X-60,90,'800 36px '+A,I,'right');
+  const ds=wrap(L.ds,'700 40px '+A,X-120).slice(0,2);let y=1124-(ds.length-1)*50,fs=136;do c.font=`${fs-=4}px ${G}`;while(c.measureText(L.n).width>X-120);
+  t(idx?'In another life I was':'In my last life I was',60,y-90-fs*.86,'700 40px '+A);t(L.n,60,y-75,fs+'px '+G);
+  ds.forEach((s,i)=>t(s,60,y+i*50,'700 40px '+A));t(`Died ${long(L.dod)}`,60,1178,'500 36px '+A);t(soul(L).still,60,1240,'44px '+G);
+  c.fillStyle='#ffe55c';c.fillRect(0,1275,X,75);t('Who were you?',X/2,1327,'800 36px '+A,I,'center');
+  const url=k.toDataURL('image/png');$('shot').src=url;$('dl').href=url;$('dlg').showModal();
+};
+$('shut').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+/* ---------- Entry window: it can't see the visitor's X account, it only waits for them to come back ---------- */
+{ const KEY='wywb-in', rest=[$('top'),document.querySelector('footer')], lock=on=>rest.forEach(e=>e.inert=on);
+  const enter=()=>{$('gate').hidden=true;lock(false)};
+  let went=false,known=false; try{known=localStorage.getItem(KEY)==='1'}catch{}
+  if(known)enter(); else lock(true);
+  const back=()=>{if(!went||document.hidden||!$('gC').disabled)return;$('gC').disabled=false;$('g2').classList.remove('off');$('gS').textContent='Followed? You’re ready to go in'};
+  $('gF').onclick=()=>{went=true;setTimeout(back,8000)};
+  addEventListener('focus',back); document.addEventListener('visibilitychange',back);
+  $('gC').onclick=()=>{try{localStorage.setItem(KEY,'1')}catch{}enter();$('m').focus({preventScroll:true})};
+}
+
+/* ---------- Start ---------- */
+const open=()=>{ready=true;$('go').disabled=false;$('goT').textContent='Show me who I was'};
+(async()=>{try{
+  const b=await(await fetch('tierra.jpg')).blob(), im=new Image(); im.src=URL.createObjectURL(b); await im.decode();
+  const x=new THREE.Texture(im); x.anisotropy=gl.capabilities.getMaxAnisotropy(); x.wrapS=THREE.RepeatWrapping; x.needsUpdate=true; U.map.value=x;
+}catch(e){console.error(e)}open()})();
+const ro=new ResizeObserver(size); ro.observe($('top'));
+const start=s=>{if(s&&s.birth){birth=s.birth;const[y,m,d]=birth.split('-').map(Number);$('d').value=d;$('m').value=m;$('y').value=y;chain=[before(birth,[])];for(let i=0;i<(s.idx||0);i++)chain.push(before(chain[i].dob,chain.map(c=>c.n)));idx=s.idx||0;life=chain[idx];fill();view('dead')}requestAnimationFrame(tick)};
+window.claude?.hot?.snapshot?.(()=>life?{birth,idx}:{});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
